@@ -34,6 +34,12 @@ class CheckerTests(unittest.TestCase):
         self.assertNotIn("例如這句", abstract[0].excerpt)
         self.assertFalse(abstract[0].excerpt.startswith(">"))
 
+    def test_markdown_url_length_does_not_trigger_long_sentence(self):
+        text = "我把完整紀錄放在 [GitHub 專案頁面](https://github.com/example/a-very-long-project-name-for-public-reference)。"
+        result = scan(text)
+        rule_ids = {finding.rule_id for finding in result.findings}
+        self.assertNotIn("long_sentence", rule_ids)
+
     def test_json_cli(self):
         fixture = ROOT / "tests" / "fixtures" / "bloated_notice.txt"
         completed = subprocess.run(

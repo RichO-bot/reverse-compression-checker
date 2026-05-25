@@ -78,6 +78,7 @@ WHY_MARKERS = ("因為", "由於", "原因", "所以", "為了", "導致", "避�
 NEXT_MARKERS = ("下一步", "接下來", "會", "將", "請", "需要", "先", "再", "完成", "確認", "回覆")
 DETAIL_RE = re.compile(r"([0-9０-９]+|%|％|[A-Za-z][A-Za-z0-9_-]+)")
 SENTENCE_RE = re.compile(r"[^。！？!?\n]+[。！？!?]?")
+MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 
 
 @dataclass(frozen=True)
@@ -132,10 +133,11 @@ def check_sentence(full_text: str, sentence: str, offset: int) -> list[Finding]:
     if not stripped:
         return []
 
+    visible_text = MARKDOWN_LINK_RE.sub(r"\1", stripped)
     findings: list[Finding] = []
-    abstract_hits = count_hits(stripped, ABSTRACT_TERMS)
-    weak_hits = count_hits(stripped, WEAK_ACTIONS)
-    detail_hits = len(DETAIL_RE.findall(stripped))
+    abstract_hits = count_hits(visible_text, ABSTRACT_TERMS)
+    weak_hits = count_hits(visible_text, WEAK_ACTIONS)
+    detail_hits = len(DETAIL_RE.findall(visible_text))
 
     if abstract_hits >= 3 and abstract_hits > detail_hits + 1:
         findings.append(
@@ -163,8 +165,8 @@ def check_sentence(full_text: str, sentence: str, offset: int) -> list[Finding]:
             )
         )
 
-    comma_count = stripped.count("，") + stripped.count(",")
-    if len(stripped) >= 90 or comma_count >= 5:
+    comma_count = visible_text.count("，") + visible_text.count(",")
+    if len(visible_text) >= 90 or comma_count >= 5:
         findings.append(
             make_finding(
                 full_text,
