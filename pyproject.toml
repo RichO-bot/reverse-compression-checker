@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reverse-compression-checker"
-version = "0.1.0"
-description = "Rule-based Traditional Chinese prose checker for reverse-compressed writing."
+version = "0.2.0"
+description = "Agent-ready Traditional Chinese prose checker for reverse-compressed writing."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -17,6 +17,7 @@ Homepage = "https://github.com/RichO-bot/reverse-compression-checker"
 
 [project.scripts]
 reverse-compression-checker = "reverse_compression_checker.cli:main"
+reverse-compression-mcp = "reverse_compression_checker.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["reverse_compression_checker*"]

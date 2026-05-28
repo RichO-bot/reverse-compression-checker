@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reverse Compression Review"
+  short_description: "Judge whether prose has more words than information"
+  default_prompt: "Review this Traditional Chinese prose for reverse compression, distinguish necessary reasoning from padding, and propose only information-preserving edits."
